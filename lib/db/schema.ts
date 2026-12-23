@@ -49,6 +49,8 @@ export interface OrganizationDoc {
   name: string;
   slug: string;
   isSample: boolean;
+  /** Set by the Super Admin. Missing on older documents (= active). Suspended organizations can't be opened. */
+  status?: "active" | "suspended";
   createdAt: Date;
   updatedAt: Date;
 }

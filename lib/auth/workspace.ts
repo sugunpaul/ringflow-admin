@@ -54,8 +54,9 @@ export const getWorkspace = cache(async (): Promise<(Omit<Workspace, "org" | "me
     .find({ userId: new ObjectId(user.id), status: "active" })
     .sort({ createdAt: 1 })
     .toArray();
+  // Organizations a Super Admin suspended are left out: their members lose workspace access.
   const orgs = await organizationsCol(db)
-    .find({ _id: { $in: rows.map((r) => r.organizationId) } })
+    .find({ _id: { $in: rows.map((r) => r.organizationId) }, status: { $ne: "suspended" } })
     .toArray();
   const orgById = new Map(orgs.map((o) => [o._id.toHexString(), o]));
 
